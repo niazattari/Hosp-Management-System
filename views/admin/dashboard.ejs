@@ -1,0 +1,173 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="text-warning mb-1">Admin Dashboard</h2>
+    <p class="text-light mb-0">Overview of hostel operations and activity</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <p class="small text-uppercase text-secondary mb-2">Total Users</p>
+        <h3 class="mb-0 text-warning"><%= stats.totalUsers %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <p class="small text-uppercase text-secondary mb-2">Total Rooms</p>
+        <h3 class="mb-0 text-info"><%= stats.totalRooms %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <p class="small text-uppercase text-secondary mb-2">Bookings</p>
+        <h3 class="mb-0 text-success"><%= stats.totalBookings %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <p class="small text-uppercase text-secondary mb-2">Pending</p>
+        <h3 class="mb-0 text-danger"><%= stats.pendingBookings %></h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="text-warning mb-0">Analytics</h4>
+        </div>
+        <canvas id="dashboardChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card dashboard-card shadow h-100">
+      <div class="card-body">
+        <h4 class="text-warning mb-3">Quick Links</h4>
+        <div class="d-grid gap-2">
+          <a href="/admin/users" class="btn btn-outline-warning">Manage Users</a>
+          <a href="/admin/bookings" class="btn btn-outline-warning">Manage Bookings</a>
+          <a href="/admin/rooms" class="btn btn-outline-warning">Manage Rooms</a>
+          <a href="/admin/messages" class="btn btn-outline-warning">Messages</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card dashboard-card shadow">
+  <div class="card-body">
+    <h4 class="text-warning mb-3">Recent Bookings</h4>
+
+    <% const recentList = typeof recentBookings !== 'undefined' ? recentBookings : []; %>
+
+    <% if (recentList.length === 0) { %>
+      <p class="mb-0">No recent bookings found.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Room</th>
+              <th>Price</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentList.forEach(function(booking) { %>
+              <tr>
+                <td><%= booking.userId ? booking.userId.name : 'N/A' %></td>
+                <td><%= booking.roomType %></td>
+                <td>Rs. <%= booking.price %></td>
+                <td><%= booking.paymentStatus %></td>
+                <td>
+                  <span class="badge <%= booking.approvalStatus === 'approved' ? 'bg-success' : booking.approvalStatus === 'rejected' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                    <%= booking.approvalStatus %>
+                  </span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+<script>
+  const chartCanvas = document.getElementById('dashboardChart');
+
+  const dashboardLabels = <%- JSON.stringify((chartData && chartData.labels) ? chartData.labels : []) %>;
+  const dashboardValues = <%- JSON.stringify((chartData && chartData.values) ? chartData.values : []) %>;
+
+  if (chartCanvas && dashboardLabels.length && dashboardValues.length) {
+    new Chart(chartCanvas, {
+      type: 'bar',
+      data: {
+        labels: dashboardLabels,
+        datasets: [{
+          label: 'Hostel Overview',
+          data: dashboardValues,
+          backgroundColor: [
+            '#d4af37',
+            '#38bdf8',
+            '#22c55e',
+            '#f97316',
+            '#ef4444',
+            '#a855f7'
+          ],
+          borderRadius: 10,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: {
+              color: '#f8f9fa'
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: '#d1d5db'
+            },
+            grid: {
+              color: 'rgba(255,255,255,0.05)'
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: '#d1d5db'
+            },
+            grid: {
+              color: 'rgba(255,255,255,0.05)'
+            }
+          }
+        }
+      }
+    });
+  }
+</script>

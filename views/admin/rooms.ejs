@@ -1,0 +1,116 @@
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card bg-dark text-light border-secondary shadow">
+      <div class="card-body">
+        <h3 class="text-warning mb-3">Create Room</h3>
+
+        <form action="/admin/rooms/create" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Room Type</label>
+            <input type="text" name="type" class="form-control" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" name="price" class="form-control" min="0" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Facilities</label>
+            <input
+              type="text"
+              name="facilities"
+              class="form-control"
+              placeholder="WiFi, Bed, AC, Study Table"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Availability</label>
+            <select name="availability" class="form-select">
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Image File Name</label>
+            <input
+              type="text"
+              name="image"
+              class="form-control"
+              placeholder="default-room.jpg"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-warning w-100">Create Room</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card bg-dark text-light border-secondary shadow">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="text-warning mb-0">All Rooms</h3>
+          <a href="/admin/dashboard" class="btn btn-outline-warning btn-sm">
+            Back to Dashboard
+          </a>
+        </div>
+
+        <% if (!rooms || rooms.length === 0) { %>
+          <p class="mb-0">No rooms found.</p>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Availability</th>
+                  <th>Facilities</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% rooms.forEach(function(room) { %>
+                  <tr>
+                    <td><%= room.type %></td>
+                    <td>Rs. <%= room.price %></td>
+                    <td>
+                      <span class="badge <%= room.availability ? 'bg-success' : 'bg-danger' %>">
+                        <%= room.availability ? 'Available' : 'Unavailable' %>
+                      </span>
+                    </td>
+                    <td>
+                      <%= room.facilities && room.facilities.length
+                        ? room.facilities.join(', ')
+                        : 'None' %>
+                    </td>
+                    <td>
+                      <div class="d-flex gap-2">
+                      <form action="/admin/rooms/<%= room._id %>/toggle-availability" method="POST">
+                        <button type="submit" class="btn btn-sm btn-warning">
+                          Toggle
+                        </button>
+                      </form>
+
+                      <form action="/admin/rooms/<%= room._id %>/delete" method="POST">
+                        <button type="submit" class="btn btn-sm btn-danger">
+                          Delete
+                        </button>
+                      </form>
+                    </div>
+                    </td>
+                    <td
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

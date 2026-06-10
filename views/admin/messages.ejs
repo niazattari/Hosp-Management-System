@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="text-warning mb-0">Communication Panel</h2>
+  <a href="/admin/dashboard" class="btn btn-outline-warning">Back to Dashboard</a>
+</div>
+
+<div class="card bg-dark text-light border-secondary shadow">
+  <div class="card-body">
+    <% if (!messages || messages.length === 0) { %>
+      <p class="mb-0">No messages found.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% messages.forEach(function(msg) { %>
+              <tr>
+                <td><%= msg.name %></td>
+                <td><%= msg.email %></td>
+                <td style="max-width: 320px;"><%= msg.message %></td>
+                <td>
+                  <span class="badge <%= msg.status === 'unread' ? 'bg-danger' : 'bg-success' %>">
+                    <%= msg.status %>
+                  </span>
+                </td>
+                <td><%= new Date(msg.createdAt).toLocaleDateString() %></td>
+                <td>
+                  <% if (msg.status === 'unread') { %>
+                    <form action="/admin/messages/<%= msg._id %>/read" method="POST">
+                      <button type="submit" class="btn btn-sm btn-warning">Mark Read</button>
+                    </form>
+                  <% } else { %>
+                    <span class="text-light">Read</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>

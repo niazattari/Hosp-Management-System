@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg sticky-top navbar-light shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <span class="brand-mark">H</span>
+      <span class="brand-text">Hostel Haven</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between align-items-center" id="mainNavbar">
+      <ul class="navbar-nav me-auto ms-3 mb-2 mb-lg-0 nav-tabs-primary">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/booking">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <% if (!currentUser) { %>
+          <a class="btn btn-outline-primary btn-sm" href="/auth/login">Login</a>
+          <a class="btn btn-primary btn-sm" href="/auth/register">Register</a>
+        <% } else { %>
+          <% const userInitials = currentUser.name ? currentUser.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase() : 'U'; %>
+          <div class="nav-user d-flex align-items-center gap-2 py-2 px-3 rounded-pill bg-white bg-opacity-75 shadow-sm">
+            <div class="avatar-badge"> <%= userInitials %> </div>
+            <div class="user-meta text-start">
+              <div class="fw-semibold"><%= currentUser.name %></div>
+              <div class="small text-muted"><%= currentUser.email %></div>
+            </div>
+          </div>
+
+          <% if (currentUser.role === 'admin') { %>
+            <a class="btn btn-outline-primary btn-sm" href="/admin/dashboard">Dashboard</a>
+          <% } %>
+
+          <a class="btn btn-primary btn-sm" href="/auth/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
